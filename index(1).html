@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="North Star Bakery: handmade bread, pastries, and cakes baked fresh every morning for our neighborhood.">
+  <title>Home | North Star Bakery</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header>
+    <div class="brand">
+      <img src="media/bakery-logo_c.png" alt="North Star Bakery logo"
+        width="150" height="128">
+      <p class="tagline">Handmade bread and pastries, baked fresh every morning.</p>
+    </div>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="products.html">Our Products</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact and Pre-Orders</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <h1>Welcome to North Star Bakery</h1>
+    <p>Good morning, neighbor! North Star Bakery is a small, family-run bakery
+      where everything is mixed, shaped, and baked by hand before the sun comes
+      up. Grab a warm loaf on your way to work, bring the kids in for a weekend
+      treat, or let us bake for your next family gathering or office party.</p>
+    <p><a class="button" href="contact.html">Place a pre-order or send us a question</a></p>
+
+    <section class="half">
+      <h2>A Welcome from Our Bakers</h2>
+      <p>Press play to hear a short welcome message from our team
+        (about 25 seconds).</p>
+      <audio controls preload="metadata">
+        <source src="media/bakery-welcome_c.mp3" type="audio/mpeg">
+        <p>Your browser does not support the audio element.
+          <a href="media/bakery-welcome_c.mp3">Download our welcome message
+          (MP3)</a> to listen to it instead.</p>
+      </audio>
+    </section>
+
+    <section class="half">
+      <h2>What We're Known For</h2>
+      <ul>
+        <li><strong>Slow-rise sourdough:</strong> our country loaves rise for
+          24 hours for a crackly crust and a tangy, chewy center.</li>
+        <li><strong>Morning pastries:</strong> buttery croissants and cinnamon
+          morning buns, ready when we open at 6:30 a.m. for early
+          commuters.</li>
+        <li><strong>Celebration cakes:</strong> layer cakes and cookie platters
+          made to order for birthdays, showers, and community events.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Featured Item of the Week</h2>
+      <div class="feature-body">
+        <picture>
+          <source media="(min-width: 768px)"
+            srcset="media/bakery-feature-large_c.png" width="800" height="400">
+          <img src="media/bakery-feature-small_c.png"
+            alt="Trays of chocolate chunk cookies, sugar cookies, and shortbread lined up on wooden bakery shelves"
+            width="400" height="400">
+        </picture>
+        <div class="feature-text">
+          <h3>Brown Butter Chocolate Chunk Cookies</h3>
+          <p>Thick, chewy, and packed with dark chocolate, these cookies come
+            out of the oven in small batches all day long. They are $3 each or
+            $16 for a half dozen. Planning a meeting or a birthday party?
+            <a href="contact.html">Pre-order a dozen or more</a> and we'll have
+            them boxed and ready for pickup.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Hours and Location</h2>
+      <div class="visit-body">
+        <img src="media/bakery-storefront_c.png"
+          alt="North Star Bakery storefront with a gray-green door and a front window filled with fresh breads and pastries"
+          width="600" height="358">
+        <div class="visit-text">
+          <address>
+            214 Linden Street, Northfield<br>
+            Phone: <a href="tel:+15555550142">(555) 555-0142</a>
+          </address>
+          <ul>
+            <li>Tuesday to Friday: 6:30 a.m. to 6:00 p.m.</li>
+            <li>Saturday and Sunday: 7:00 a.m. to 3:00 p.m.</li>
+            <li>Monday: Closed</li>
+          </ul>
+          <p><a href="contact.html">See full hours, directions, and our
+            pre-order form</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>North Star Bakery, 214 Linden Street, Northfield</p>
+    <p>Baked fresh for our neighbors, Tuesday through Sunday.</p>
+    <p>&copy; 2026 North Star Bakery</p>
+  </footer>
+</body>
+</html>

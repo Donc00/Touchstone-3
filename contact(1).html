@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Send North Star Bakery a pre-order request or question, and find our location and hours.">
+  <title>Contact and Pre-Orders | North Star Bakery</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header>
+    <div class="brand">
+      <img src="media/bakery-logo_c.png" alt="North Star Bakery logo"
+        width="150" height="128">
+      <p class="tagline">Handmade bread and pastries, baked fresh every morning.</p>
+    </div>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Our Products</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html" aria-current="page">Contact and Pre-Orders</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <h1>Contact Us and Pre-Order</h1>
+    <p>Stocking up for the week, planning a party, or just have a question?
+      Send us a request and we'll reply within one business day. Pre-orders
+      need at least 48 hours' notice, and custom cakes need 72 hours.</p>
+
+    <section class="contact-form">
+      <h2>Pre-Order and Inquiry Form</h2>
+      <p>Fields marked "required" must be filled in before you can send the
+        form.</p>
+
+      <form action="#" method="post">
+        <fieldset>
+          <legend>Your Contact Information</legend>
+
+          <div>
+            <label for="full-name">Full name (required)</label>
+            <input type="text" id="full-name" name="full-name"
+              autocomplete="name" minlength="2" maxlength="60" required>
+          </div>
+
+          <div>
+            <label for="email">Email address (required)</label>
+            <input type="email" id="email" name="email"
+              autocomplete="email" required>
+          </div>
+
+          <div>
+            <label for="phone">Phone number (optional, format:
+              555-555-0142)</label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel"
+              pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
+              title="Use the format 555-555-0142">
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your Request</legend>
+
+          <fieldset>
+            <legend>Request type (required)</legend>
+            <div>
+              <input type="radio" id="type-preorder" name="request-type"
+                value="pre-order" required>
+              <label for="type-preorder">Pre-order for pickup</label>
+            </div>
+            <div>
+              <input type="radio" id="type-cake" name="request-type"
+                value="custom-cake">
+              <label for="type-cake">Custom cake or event order</label>
+            </div>
+            <div>
+              <input type="radio" id="type-question" name="request-type"
+                value="general-question">
+              <label for="type-question">General question</label>
+            </div>
+          </fieldset>
+
+          <div>
+            <label for="pickup-date">Pickup date (needed for pre-orders and
+              cakes)</label>
+            <input type="date" id="pickup-date" name="pickup-date">
+          </div>
+
+          <div>
+            <label for="pickup-time">Preferred pickup time (6:30 a.m. to
+              6:00 p.m.; weekends until 3:00 p.m.)</label>
+            <input type="time" id="pickup-time" name="pickup-time"
+              min="06:30" max="18:00" step="900">
+          </div>
+
+          <div>
+            <label for="guest-count">Number of guests (for events,
+              optional)</label>
+            <input type="number" id="guest-count" name="guest-count"
+              min="1" max="300">
+          </div>
+
+          <div>
+            <label for="item-details">Item details or question
+              (required)</label>
+            <p id="item-details-hint">List the items, quantities, and any size
+              or flavor choices. Example: 2 Country Sourdough loaves and
+              1 dozen chocolate chunk cookies.</p>
+            <textarea id="item-details" name="item-details" rows="5"
+              cols="50" minlength="10" maxlength="500"
+              aria-describedby="item-details-hint" required></textarea>
+          </div>
+
+          <div>
+            <label for="allergy-notes">Allergy notes (if applicable)</label>
+            <p id="allergy-hint">Our kitchen handles wheat, nuts, eggs, dairy,
+              and soy. Let us know about any allergies and we will tell you
+              which items are the safest choices.</p>
+            <textarea id="allergy-notes" name="allergy-notes" rows="3"
+              cols="50" maxlength="300"
+              aria-describedby="allergy-hint"></textarea>
+          </div>
+        </fieldset>
+
+        <button type="submit">Send My Request</button>
+      </form>
+    </section>
+
+    <div class="contact-info">
+      <section>
+        <h2>Location</h2>
+        <address>
+          North Star Bakery<br>
+          214 Linden Street<br>
+          Northfield<br>
+          Phone: <a href="tel:+15555550142">(555) 555-0142</a>
+        </address>
+        <p>We're two blocks from the Linden Street train station, with street
+          parking and a bike rack out front. Pre-order pickups are at the
+          front counter.</p>
+      </section>
+
+      <section>
+        <h2>Hours of Operation</h2>
+        <table>
+          <caption>Weekly bakery hours</caption>
+          <thead>
+            <tr>
+              <th scope="col">Day</th>
+              <th scope="col">Hours</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Monday</th>
+              <td>Closed</td>
+            </tr>
+            <tr>
+              <th scope="row">Tuesday to Friday</th>
+              <td>6:30 a.m. to 6:00 p.m.</td>
+            </tr>
+            <tr>
+              <th scope="row">Saturday and Sunday</th>
+              <td>7:00 a.m. to 3:00 p.m.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>North Star Bakery, 214 Linden Street, Northfield</p>
+    <p>Baked fresh for our neighbors, Tuesday through Sunday.</p>
+    <p>&copy; 2026 North Star Bakery</p>
+  </footer>
+</body>
+</html>
