@@ -6,6 +6,7 @@
   <meta name="description" content="North Star Bakery: handmade bread, pastries, and cakes baked fresh every morning for our neighborhood.">
   <title>Home | North Star Bakery</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -21,7 +22,7 @@
         <li><a href="index.html" aria-current="page">Home</a></li>
         <li><a href="products.html">Our Products</a></li>
         <li><a href="about.html">About Us</a></li>
-        <li><a href="contact.html">Contact and Pre-Orders</a></li>
+        <li><a href="contact.html">Contact and Pre-Orders<span class="nav-count" id="nav-count" hidden></span></a></li>
       </ul>
     </nav>
   </header>
@@ -69,7 +70,7 @@
             alt="Trays of chocolate chunk cookies, sugar cookies, and shortbread lined up on wooden bakery shelves"
             width="400" height="400">
         </picture>
-        <div class="feature-text">
+        <div class="feature-text" data-product="chunk-cookies">
           <h3>Brown Butter Chocolate Chunk Cookies</h3>
           <p>Thick, chewy, and packed with dark chocolate, these cookies come
             out of the oven in small batches all day long. They are $3 each or

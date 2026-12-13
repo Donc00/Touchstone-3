@@ -324,8 +324,9 @@ button:hover {
   margin: 0.35rem 0 0;
 }
 
-/* The last dd in each product is its price range. */
-.product-list dd:last-child {
+/* The second dd in each product is its price range. (script.js adds a third
+   dd with the "Add to my list" button, so :last-child no longer works.) */
+.product-list dd:nth-of-type(2) {
   font-weight: 700;
 }
 
@@ -457,9 +458,13 @@ textarea {
   resize: vertical;
 }
 
-/* After a visitor has typed something invalid, show it with more than color. */
-input:user-invalid,
-textarea:user-invalid {
+/* After a visitor has typed something invalid, show it with more than color.
+   This browser-based version only applies when JavaScript is off (script.js
+   adds the "js" class to <html>). With JavaScript on, the form is marked
+   with aria-invalid instead, so a field is only highlighted when it also
+   shows an error message. See "Contact form messages" below. */
+html:not(.js) input:user-invalid,
+html:not(.js) textarea:user-invalid {
   border-style: dashed;
   box-shadow: 0 0 0 3px var(--accent);
 }
@@ -684,5 +689,259 @@ footer p + p {
 
   nav a {
     padding: 0.5rem 0.9rem;
+  }
+}
+
+
+/* ==========================================================================
+   Touchstone 4: styles for the JavaScript features (script.js)
+   Same four colors and two fonts as the rest of the site.
+   ========================================================================== */
+
+/* An author "display" rule would otherwise beat the browser's [hidden] rule. */
+[hidden] {
+  display: none !important;
+}
+
+/* Text for screen readers only. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+
+/* ---------- 10. Pre-order count badge in the navigation ---------- */
+.nav-count {
+  display: inline-block;
+  min-width: 1.5rem;
+  margin-left: 0.5rem;
+  padding: 0 0.45rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--cream);
+  font-size: 0.9rem;
+  line-height: 1.5rem;
+  text-align: center;
+}
+
+nav a:hover .nav-count {
+  background: var(--cream);
+  color: var(--accent);
+}
+
+nav a[aria-current="page"] .nav-count {
+  background: var(--cream);
+  color: var(--brown);
+}
+
+
+/* ---------- 11. "Add to my list" buttons ---------- */
+.item-action {
+  margin-top: 0.75rem;
+}
+
+.product-list dd.item-action {
+  margin-top: 0.75rem;
+}
+
+.add-btn {
+  padding: 0.5rem 1.1rem;
+  border-radius: 1.4rem; /* a gentler pill, so a two-line label still looks tidy */
+  font-family: var(--font-body);
+  font-style: normal;
+  line-height: 1.3;
+}
+
+/* Once an item is on the list, its button becomes an outline button and
+   its card gets a heavier border. */
+.add-btn.is-saved {
+  background: var(--cream);
+  color: var(--accent);
+}
+
+.add-btn.is-saved:hover {
+  border-color: var(--brown);
+  background: var(--brown);
+  color: var(--cream);
+}
+
+.product-list > div.is-on-list,
+figure.is-on-list {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent);
+}
+
+
+/* ---------- 12. My Pre-Order List panel (products page) ---------- */
+.list-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list-items > li + li {
+  margin-top: 0;
+}
+
+.list-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border: 2px solid var(--brown);
+  border-radius: 0.5rem;
+  background: var(--cream);
+}
+
+.list-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.list-name {
+  color: var(--accent);
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.list-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.qty-value {
+  min-width: 2ch;
+  font-weight: 700;
+  text-align: center;
+}
+
+.qty-btn {
+  min-width: 2.75rem;
+  padding: 0.3rem 0.5rem;
+  border-color: var(--brown);
+  background: var(--cream);
+  color: var(--brown);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+/* At the smallest or largest quantity the button stays focusable but is
+   drawn with a dashed border so it looks unavailable. */
+.qty-btn[aria-disabled="true"] {
+  border-style: dashed;
+  cursor: not-allowed;
+}
+
+.qty-btn[aria-disabled="true"]:hover {
+  background: var(--cream);
+  border-color: var(--brown);
+  color: var(--brown);
+}
+
+/* A quieter button for secondary actions (Remove, Clear my list). */
+.button-outline {
+  border-color: var(--brown);
+  background: transparent;
+  color: var(--brown);
+}
+
+.list-estimate {
+  font-weight: 700;
+}
+
+.list-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+
+/* ---------- 13. Contact form messages ---------- */
+.list-note {
+  padding: 0.75rem 1rem;
+  border-left: 6px solid var(--accent);
+  border-radius: 0.5rem;
+  background: var(--cream);
+}
+
+.field-error {
+  margin-top: 0.5rem;
+  padding-left: 0.6rem;
+  border-left: 4px solid var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+input[aria-invalid="true"],
+textarea[aria-invalid="true"],
+fieldset[aria-invalid="true"] {
+  border-style: dashed;
+  box-shadow: 0 0 0 3px var(--accent);
+}
+
+.form-status {
+  margin-top: 1.25rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--accent);
+  border-radius: 0.5rem;
+  background: var(--cream);
+  font-weight: 700;
+}
+
+.form-status:empty {
+  display: none;
+}
+
+.form-success {
+  padding: 1.25rem;
+  border: 2px solid var(--brown);
+  border-radius: var(--radius);
+  background: var(--cream);
+}
+
+.form-success > * + * {
+  margin-top: 0.75rem;
+}
+
+.success-summary {
+  padding-left: 1.25rem;
+}
+
+.success-summary span {
+  white-space: pre-line;
+}
+
+.demo-note {
+  font-size: 0.95rem;
+  font-style: italic;
+}
+
+
+/* ---------- 14. Wider screens ---------- */
+@media (min-width: 48rem) {
+  .list-item {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
   }
 }

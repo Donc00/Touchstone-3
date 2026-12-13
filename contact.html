@@ -6,6 +6,7 @@
   <meta name="description" content="Send North Star Bakery a pre-order request or question, and find our location and hours.">
   <title>Contact and Pre-Orders | North Star Bakery</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -21,7 +22,7 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="products.html">Our Products</a></li>
         <li><a href="about.html">About Us</a></li>
-        <li><a href="contact.html" aria-current="page">Contact and Pre-Orders</a></li>
+        <li><a href="contact.html" aria-current="page">Contact and Pre-Orders<span class="nav-count" id="nav-count" hidden></span></a></li>
       </ul>
     </nav>
   </header>
@@ -37,7 +38,23 @@
       <p>Fields marked "required" must be filled in before you can send the
         form.</p>
 
-      <form action="#" method="post">
+      <!-- Shown by script.js when items are saved on the pre-order list. -->
+      <p id="list-note" class="list-note" hidden><span id="list-note-text"></span>
+        <a href="products.html">Change my list</a></p>
+
+      <!-- Shown by script.js after the form passes every check. -->
+      <div id="form-success" class="form-success" tabindex="-1" hidden>
+        <h3>Your request is ready</h3>
+        <p id="success-message"></p>
+        <ul id="success-summary" class="success-summary"></ul>
+        <p class="demo-note">Demo note: this practice site is not connected to
+          an email service yet, so your request was checked in your browser but
+          not sent anywhere.</p>
+        <button type="button" id="new-request" class="button-outline">Start
+          another request</button>
+      </div>
+
+      <form id="preorder-form" action="#" method="post">
         <fieldset>
           <legend>Your Contact Information</legend>
 
@@ -65,7 +82,7 @@
         <fieldset>
           <legend>Your Request</legend>
 
-          <fieldset>
+          <fieldset id="request-type" role="radiogroup" aria-required="true">
             <legend>Request type (required)</legend>
             <div>
               <input type="radio" id="type-preorder" name="request-type"
@@ -125,6 +142,10 @@
               aria-describedby="allergy-hint"></textarea>
           </div>
         </fieldset>
+
+        <!-- script.js writes a summary of any problems here. -->
+        <p id="form-status" class="form-status" role="status"
+          aria-live="polite"></p>
 
         <button type="submit">Send My Request</button>
       </form>
