@@ -399,9 +399,11 @@ function renderProductButtons() {
 }
 
 /* Product cards are <div>s inside a <dl>, so their button goes in a <dd>.
-   The figure's button goes inside its caption. */
+   Anywhere else (the home page cookie, the figure's caption) it goes in a <p>.
+   A <dd> outside a <dl> is invalid HTML and gets an unwanted left margin. */
 function placeButton(host, button) {
-  const wrapper = host.tagName === 'DIV'
+  const insideDefinitionList = host.parentElement.tagName === 'DL';
+  const wrapper = insideDefinitionList
     ? el('dd', { class: 'item-action' })
     : el('p', { class: 'item-action' });
   wrapper.append(button);
